@@ -4,10 +4,14 @@
 #include "types.h"
 void *klalloc(uint32_t size); // Linear allocator without free
 void klfreeall(void);         // Free all linear allocations
+
+#if PLATFORM == 1
 void memset(void *ptr, uint8_t value, uint32_t num);
 void memcpy(void *dest, const void *src, uint32_t num);
-void *memmove_fast(void *dst, const void *src, unsigned int n);
 void *memmove(void *dst, const void *src, unsigned int n);
+#endif
+
+void *memmove_fast(void *dst, const void *src, unsigned int n);
 void memset_fast(void *ptr, uint8_t value, uint32_t num);
 
 typedef struct aligned_free_list
@@ -24,6 +28,7 @@ typedef struct
     aligned_free_list_t freelist;
 } aligned_size_class_t;
 
+#if PLATFORM == 1
 void 预制菜init();
 void *预制菜拼好饭(uint32_t size); // Aligned allocator
 void 预制菜退单(void *ptr);        // Free aligned allocation
@@ -31,6 +36,10 @@ void 预制菜退单(void *ptr);        // Free aligned allocation
 #define kalloc 预制菜拼好饭
 #define kfree 预制菜退单
 #define kalloc_init 预制菜init
+#elif PLATFORM == 2
+#define kalloc malloc
+#define kfree free
+#endif
 
 // some cache related stuff
 static inline void dmb(void)

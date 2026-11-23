@@ -14,7 +14,7 @@ PIOBJS := $(SRCC:.c=.pi.o)
 PIOBJS += $(SRCS:.S=.pi.o)
 
 
-all: $(PIOBJS)
+all: $(PIOBJS) $(OBJS)
 
 clean:
 	rm -f $(OBJS) $(PIOBJS)

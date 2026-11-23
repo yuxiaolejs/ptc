@@ -17,6 +17,8 @@
 #include <string.h>
 #include <stdarg.h>
 
+#define printk printf
+
 #else
 #error "Unknown platform"
 #endif

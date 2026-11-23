@@ -13,10 +13,22 @@ void rpi_reboot(void);
 void delay_ms(uint32_t ms);
 void delay_us(uint32_t us);
 void delay_cycles(uint32_t cycles);
+#if PLATFORM == 1
 uint32_t timer_get_usec_raw(void);
 uint32_t timer_get_usec(void);
 uint32_t timer_get_msec(void);
 uint64_t timer_get_full_usec(void);
+#elif PLATFORM == 2
+#include <stdio.h>
+#include <stdint.h>
+#include <time.h>
+
+static inline uint32_t timer_get_msec(void) {
+    struct timespec ts;
+    clock_gettime(CLOCK_REALTIME, &ts);
+    return (uint32_t)(ts.tv_sec) * 1000 + (ts.tv_nsec / 1000000);
+}
+#endif
 
 static inline void udelay(uint32_t n)
 {
